@@ -1,19 +1,26 @@
-    <!DOCTYPE html>
-    <html>
-        <head>
-            <meta charset="UTF-8">
-            <meta name="viewport" content="width=device-width, initial-scale=1">
-            <title>gifting tree!</title>
-            <link rel="stylesheet" href="main.css">
-        </head>
-        <body>
-            <h1> GIFTS HOORAY :D</h1>
-            <p id="count">0 gifts!</p>
-            <p id="hint" hidden>tap the tree where you want your gift!</p>
-            <div id="tree">
-                <img id="treeImg" src="tree.png" alt="christmas tree">
-            </div>
-            <button id="hangButton">leave me a gift!</button>
-            <button id="cancelButton" class="outline" hidden>cancel :[</button>
-        </body>
-    </html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gifting Tree!</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎁</text></svg>">
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <h1>Gifting Tree!</h1>
+    <p id="count">0 gifts</p>
+    <p id="hint" hidden>Tap the tree to place your gift</p>
+
+    <div id="tree">
+        <img id="treeImg" src="images/tree.png" alt="Christmas tree">
+    </div>
+
+    <button id="hangButton" type="button">Leave me a gift</button>
+    <button id="cancelButton" type="button" class="outline" hidden>Cancel</button>
+
+    
+    <!--https://codepen.io/optimisticweb/pen/dPbReVY-->
+    <div class="snowfall" aria-hidden="true"></div>
+</body>
+</html>
