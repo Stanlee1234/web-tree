@@ -1,3 +1,0 @@
-# web-tree
-
-Open `index.html` in a browser to view the page.

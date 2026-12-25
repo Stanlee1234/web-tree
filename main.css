@@ -13,7 +13,7 @@ body {
   font-family: "Trebuchet MS", "Avenir Next", sans-serif;
 }
 
-body > :not(.snowfall) {
+body > :not(.snowfall):not(dialog) {
   position: relative;
   z-index: 1;
 }
@@ -125,10 +125,24 @@ h1 {
   color: #cbd8dc;
 }
 
+#status {
+  min-height: 1.5em;
+  color: #ffe3a3;
+}
+
 #tree {
   position: relative;
   width: fit-content;
   margin: 24px auto;
+}
+
+#tree.placing {
+  outline: 3px dashed #ffe3a3;
+  outline-offset: 4px;
+}
+
+#tree.placing .gift {
+  pointer-events: none;
 }
 
 #treeImg {
@@ -137,6 +151,141 @@ h1 {
   max-width: calc(100vw - 64px);
   height: auto;
   border-radius: 16px;
+}
+
+.gift {
+  position: absolute;
+  width: 12%;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+}
+
+.gift:hover {
+  transform: translate(-50%, -50%) scale(1.15);
+}
+
+dialog {
+  width: min(440px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+  padding: clamp(18px, 4vw, 28px);
+  border: 0;
+  border-radius: 16px;
+  background: #f7f4eb;
+  color: #153223;
+  box-shadow: 0 18px 55px rgba(0, 0, 0, 0.35);
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.65);
+}
+
+dialog h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  text-align: center;
+}
+
+dialog form {
+  display: grid;
+  gap: 12px;
+  text-align: left;
+}
+
+dialog form > p {
+  margin: 0;
+}
+
+#picker {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+#picker label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+#picker input {
+  position: absolute;
+  opacity: 0;
+}
+
+#picker img {
+  width: 56px;
+  height: 56px;
+  padding: 4px;
+  object-fit: contain;
+  border: 3px solid transparent;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+#picker input:checked + img {
+  border-color: green;
+  background: #e5f3e9;
+}
+
+#picker input:focus-visible + img {
+  outline: 2px solid #153223;
+  outline-offset: 2px;
+}
+
+#nameInput,
+#messageInput {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #9aa79b;
+  border-radius: 8px;
+  font: inherit;
+}
+
+#messageInput {
+  resize: vertical;
+}
+
+.note {
+  color: #516257;
+  font-size: 0.9rem;
+}
+
+#formStatus:empty {
+  display: none;
+}
+
+dialog button {
+  width: 100%;
+  margin: 0;
+}
+
+dialog .outline {
+  border-color: #315c38;
+  color: #315c38;
+}
+
+#readBox {
+  text-align: center;
+}
+
+#readGift {
+  display: block;
+  width: 80px;
+  height: auto;
+  margin: 0 auto 12px;
+}
+
+#readMessage {
+  margin: 0 0 12px;
+  font-size: 1.1rem;
+  overflow-wrap: anywhere;
+}
+
+#readName {
+  margin: 0;
 }
 
 button {

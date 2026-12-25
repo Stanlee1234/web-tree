@@ -9,8 +9,9 @@
 </head>
 <body>
     <h1>Gifting Tree!</h1>
-    <p id="count">0 gifts</p>
+    <p id="count">gifts: 0</p>
     <p id="hint" hidden>Tap the tree to place your gift</p>
+    <p id="status" role="status" aria-live="polite"></p>
 
     <div id="tree">
         <img id="treeImg" src="images/tree.png" alt="Christmas tree">
@@ -19,8 +20,43 @@
     <button id="hangButton" type="button">Leave me a gift</button>
     <button id="cancelButton" type="button" class="outline" hidden>Cancel</button>
 
-    
+    <dialog id="writeBox">
+        <form id="form">
+            <h2>Send me a message!</h2>
+
+            <p>Pick a gift:</p>
+            <div id="picker">
+                <label><input type="radio" name="gift" value="gift1.png" checked><img src="images/gift1.png" alt="Gift 1"></label>
+                <label><input type="radio" name="gift" value="gift2.png"><img src="images/gift2.png" alt="Gift 2"></label>
+                <label><input type="radio" name="gift" value="gift3.png"><img src="images/gift3.png" alt="Gift 3"></label>
+            </div>
+
+            <label for="nameInput">Your name</label>
+            <input id="nameInput" type="text" maxlength="30" required>
+
+            <label for="messageInput">Your message</label>
+            <textarea id="messageInput" maxlength="200" rows="4" required></textarea>
+
+            <p id="formStatus" class="note" role="status" aria-live="polite"></p>
+            <p class="note">Everyone who visits this page can read your message.</p>
+
+            <button type="submit">Hang gift on tree</button>
+            <button type="button" id="formCancel" class="outline">Cancel</button>
+        </form>
+    </dialog>
+
+    <dialog id="readBox">
+        <img id="readGift" alt="" width="80">
+        <p id="readMessage"></p>
+        <p id="readName" class="note"></p>
+        <button id="closeButton" type="button" class="outline">Close</button>
+    </dialog>
+
     <!--https://codepen.io/optimisticweb/pen/dPbReVY-->
     <div class="snowfall" aria-hidden="true"></div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
