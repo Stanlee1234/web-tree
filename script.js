@@ -1,13 +1,3 @@
-const firebaseConfig = {
-  apiKey: "AIzaSyDNkub-cKlBLvxQfGNYCNp7Wm8rtE1hCb4",
-  authDomain: "chillyproductions-slle26.firebaseapp.com",
-  databaseURL: "https://chillyproductions-slle26-default-rtdb.firebaseio.com",
-  projectId: "chillyproductions-slle26",
-  storageBucket: "chillyproductions-slle26.firebasestorage.app",
-  messagingSenderId: "901205043177",
-  appId: "1:123456789:web:85dcfbf9d24ffd48150d78",
-  measurementId: "G-S6DEKJFXGJ"
-};
 
 const tree = document.getElementById("tree");
 const count = document.getElementById("count");
